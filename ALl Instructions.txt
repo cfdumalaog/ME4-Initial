@@ -1,0 +1,47 @@
+ME1:Using an agent like onit, build a 3-layer CNN model for MNIST classification by implementing all layers/operations using einops/einsum. Train the model for 5 epochs and report the test split accuracy. Sample 16 images and put them in 4x4 grid together with gt and prediction. Display all in a jupyter notebook.
+
+Submit using your github repo link - agent initialized and committed - no human. Note you must still inspect and understand what the model and agent are doing.
+
+Onit: https://github.com/sibyl-oracles/onit
+
+ME2: ASR models are not desirable for on-device computing because of footprint. The goal of this ME is to build a tiny Voice Command Model (VCM) that can understand the most common commands humans tell their smart devices:
+
+# Most common commands issued to smart devices, enumerated
+
+Ranked by real-world log and survey data (259,164 logged commands from Amazon Alexa + Google Home devices, plus recurring U.S. consumer surveys):
+
+## Top commands, by rank
+
+1. **Play music** — the #1 use case in every survey year (2018–2020). Actual forms: "play music"
+2. **Ask a question / search** — *"what's the weather"* (daily-use #2–3), *"what time is it"*, 
+3. **Control lights (IoT)** — 85% of all Alexa IoT commands: *"turn on/off lights"*,
+4. **Dim / color lights** — ~10% of IoT commands: *"Dim lights to X percent"*
+5. **Set a timer** — *"set a timer for X minutes"* 
+6. **Set an alarm** — *"set an alarm for X am/pm"*
+7. **Adjust thermostat temperature** — *"set temperature to X degrees"*
+8. **Media control** — *"pause"*, *"stop"*, *"next/skip"*, *"volume up/down"*, *"louder"*. No. 1 can be folded to No. 8.
+9. **Reminders and lists** — *"remind me to…"* "what are my reminders"
+10. **Calls and messaging** — *"call mom"*
+
+Your tasks:
+1. Build a dataset to train VCMs - collective work
+2.  Build and train a VCM on this dataset - individual work
+3. Design a benchmark for validating VCMs - collective work
+4. Validate the performance of your VCM  - individual work
+5. Build a real-world demo of your VCM (this can run on RPi4/5 device) - individual work (may share devices)
+6. Your VCM must be tiny - can run on RPi4 or 5 in real-time - individual work
+7. VCM should be standalone - can not call cloud-based models.
+8. No LLM, just pure VCM doing 1 to 10. Everything on-device.
+9. Ok to use a wake word (e.g. Alexa, Google, etc)
+
+ME3: The aim is to build a full-duplex, voice-enabled AI agent running on a Raspberry Pi (4 or 5). Your responsibilities:
+Install AI agent harness (e.g. onit, pipecat, crew) with MCP support on RPi
+Build MCP servers that to SOTA ASR and TTS
+Install VAD on RPi for voice detection,
+Run a full-duplex AI agent that can real-world tasks
+You may use commercial APIs for models but you build and run your MCP servers (on RPi)
+Build a latency benchmark (classwork): a standardized latency measurement method. Note that this is . Speech interaction is natural, conversational and interruptible.
+
+ME4: This ME is basically the same as ME3. The only difference is it is going to base its answers on facts that can only be found in reference data or files. On the day of checking, you will be given a zip folder with documents of various forms (office, md, pdf, csv, etc). Your agent must be able to answer the query based on the facts stored in the documents. The answer may come from one or more documents plus other external sources such as the web.
+
+Since this is the last day of classes, the deadline is fixed at Dec 5 2026 Sat 2pm.

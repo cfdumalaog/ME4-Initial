@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ME4 Voice Agent</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">ME4</span><span class="eyebrow">LOCAL-FIRST VOICE AGENT</span></div>
+    <div id="status" class="status">Warming up voice...</div>
+  </header>
+  <main class="layout">
+    <section class="panel voice-panel">
+      <div class="voice-head">
+        <div><p class="eyebrow">FULL DUPLEX / ALWAYS ON</p><h1>Talk to ME4</h1><p class="subtitle">Speak naturally. Interrupt the answer whenever you need to.</p></div>
+        <button id="voice-toggle" class="button secondary" type="button">Pause voice</button>
+      </div>
+      <div class="voice-stage" id="voice-stage" data-state="starting">
+        <div class="voice-orb reactor" id="voice-orb" role="img" aria-label="Voice activity indicator">
+          <div class="reactor-halo"></div>
+          <div class="reactor-ring reactor-ring-outer"></div>
+          <div class="reactor-ring reactor-ring-orbit"></div>
+          <div class="reactor-ticks" id="reactor-ticks" aria-hidden="true"></div>
+          <div class="voice-spikes" id="voice-spikes" aria-hidden="true"></div>
+          <div class="reactor-ring reactor-ring-inner"></div>
+          <div class="reactor-core"><span class="core-glow"></span><span class="core-name">ME4</span></div>
+          <div class="reactor-scan" aria-hidden="true"></div>
+        </div>
+        <div class="voice-state"><span id="voice-state">CONNECTING</span><small id="voice-hint">Allow microphone access to begin</small></div>
+      </div>
+      <div class="live-caption"><span class="caption-label">VAD</span><span id="live-caption">Speak, then pause to send automatically...</span></div>
+      <div id="messages" class="messages" aria-live="polite"><div class="message assistant"><div class="bubble">Voice mode is ready. Drop the ME4 reference files into <code>reference/</code>, then ask me about them.</div></div></div>
+      <form id="chat-form" class="composer secondary-input">
+        <textarea id="chat-input" rows="2" placeholder="Type instead (voice remains primary)" required></textarea>
+        <div class="composer-actions"><label class="toggle"><input id="web-search" type="checkbox"><span>Optional web</span></label><button class="button primary" type="submit">Send text</button></div>
+      </form>
+    </section>
+    <aside class="side-column">
+      <section class="panel compact">
+        <div class="panel-heading"><div><span class="kicker">01</span><h2>Voice controls</h2></div></div>
+        <p class="muted">The microphone stays open while ME4 speaks. Start talking to interrupt the current answer.</p>
+        <div class="voice-controls"><button id="mic-button" class="button primary" type="button">Start voice</button><button id="speak-last" class="button secondary" type="button">Replay answer</button></div>
+      </section>
+      <section class="panel compact">
+        <div class="panel-heading"><div><span class="kicker">02</span><h2>Safe computer action</h2></div></div>
+        <p class="muted">Only opening an HTTP(S) URL or copying text is enabled. Review before running.</p>
+        <form id="computer-form" class="stack"><input id="computer-input" type="text" placeholder="Open https://... or copy: ..." required><button class="button secondary" type="submit">Plan action</button></form>
+        <div id="computer-result" class="result muted">No action planned.</div>
+      </section>
+      <section class="panel compact">
+        <div class="panel-heading"><div><span class="kicker">03</span><h2>Reference files</h2></div><button id="refresh-files" class="icon-button" type="button" title="Refresh">&#8635;</button></div>
+        <div id="files" class="file-list"><span class="muted">Loading...</span></div>
+      </section>
+      <section class="panel compact">
+        <div class="panel-heading"><div><span class="kicker">04</span><h2>GitHub activity</h2></div><button id="refresh-github" class="icon-button" type="button" title="Refresh">&#8635;</button></div>
+        <div id="github" class="activity-list"><span class="muted">Loading...</span></div>
+      </section>
+    </aside>
+  </main>
+  <footer>Local by default - no secret values are shown in this interface</footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

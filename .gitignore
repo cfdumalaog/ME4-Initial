@@ -1,0 +1,8 @@
+secrets.txt
+.env
+.env.*
+!.env.example
+reference/*
+!reference/README.md
+node_modules/
+*.log
